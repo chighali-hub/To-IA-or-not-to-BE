@@ -1,0 +1,43 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 3px 9px;
+
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--det-tone-neutral);
+
+  background: var(--det-surface-2);
+  border: 1px solid var(--det-border);
+  border-radius: 999px;
+
+  cursor: help;
+}
+
+.icon {
+  font-size: 0.78rem;
+}
+
+.toneWarn {
+  color: var(--det-tone-warn);
+  background: rgba(245, 165, 36, 0.1);
+  border-color: rgba(245, 165, 36, 0.38);
+}
+
+.toneAlert {
+  color: var(--det-tone-alert);
+  background: rgba(255, 107, 129, 0.11);
+  border-color: rgba(255, 107, 129, 0.42);
+}

@@ -1,0 +1,204 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin: 4px 0 2px;
+  padding: var(--det-pad);
+
+  background: var(--det-surface-2);
+  border: 1px solid var(--det-border);
+  border-radius: var(--det-radius);
+  box-shadow: var(--det-shadow-sm);
+
+  animation: det-verdict-in 420ms var(--det-ease) both;
+}
+
+@keyframes det-verdict-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Le « tampon » du dossier d'enquête. */
+.stamp {
+  padding: 7px 13px;
+
+  font-family: var(--det-font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  border: 2.5px solid currentColor;
+  border-radius: 7px;
+  transform: rotate(-3deg);
+}
+
+.stampHUMAIN {
+  color: var(--det-human);
+  background: rgba(62, 207, 142, 0.1);
+}
+
+.stampIA {
+  color: var(--det-ia);
+  background: rgba(255, 107, 129, 0.1);
+}
+
+.stampHUMAIN_TRICHEUR {
+  color: var(--det-cheat);
+  background: rgba(245, 165, 36, 0.1);
+}
+
+.confidence {
+  text-align: right;
+}
+
+.confidenceValue {
+  display: block;
+  font-family: var(--det-font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--det-text);
+}
+
+.confidenceLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--det-muted);
+}
+
+.headline {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--det-text);
+}
+
+.sectionTitle {
+  margin: 0 0 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--det-muted);
+}
+
+.arguments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.argument {
+  display: flex;
+  gap: 9px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--det-text);
+}
+
+.bullet {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+
+  font-family: var(--det-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--det-accent);
+  text-align: center;
+
+  background: var(--det-accent-soft);
+  border-radius: 5px;
+}
+
+.suspects {
+  padding: 10px 12px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--det-text);
+  background: rgba(245, 165, 36, 0.09);
+  border-left: 3px solid var(--det-accent);
+  border-radius: var(--det-radius-sm);
+}
+
+.closing {
+  margin: 0;
+  padding-top: 12px;
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--det-muted);
+  border-top: 1px dashed var(--det-border);
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+}
+
+.button {
+  flex: 1;
+  padding: 11px 14px;
+
+  font-family: var(--det-font);
+  font-size: 0.88rem;
+  font-weight: 650;
+
+  border-radius: var(--det-radius-sm);
+  cursor: pointer;
+
+  transition: filter 180ms var(--det-ease);
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--det-accent-strong);
+  outline-offset: 2px;
+}
+
+.primary {
+  color: var(--det-on-accent);
+  background: var(--det-accent);
+  border: 1px solid var(--det-accent);
+}
+
+.secondary {
+  color: var(--det-text);
+  background: transparent;
+  border: 1px solid var(--det-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+
+  .button {
+    transition: none;
+  }
+}

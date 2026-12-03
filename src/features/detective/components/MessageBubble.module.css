@@ -1,0 +1,91 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+
+.rowDetective {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.rowVisitor {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.author {
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--det-muted);
+}
+
+.bubble {
+  padding: 11px 14px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--det-radius);
+  box-shadow: var(--det-shadow-sm);
+}
+
+.bubbleDetective {
+  color: var(--det-text);
+  background: var(--det-surface-2);
+  border: 1px solid var(--det-border);
+  border-bottom-left-radius: 4px;
+}
+
+.bubbleVisitor {
+  color: var(--det-on-accent);
+  background: linear-gradient(145deg, var(--det-accent-strong), var(--det-accent));
+  border-bottom-right-radius: 4px;
+}
+
+/* Indicateur « L'Inspecteur écrit… » */
+.typing {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 13px 15px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--det-muted);
+  border-radius: 50%;
+  animation: det-bounce 1.3s var(--det-ease) infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes det-bounce {
+  0%,
+  65%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+    opacity: 0.7;
+  }
+}
