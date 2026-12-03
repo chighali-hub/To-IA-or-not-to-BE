@@ -1,0 +1,156 @@
+/*
+ * Racine du module : TOUTES les variables CSS sont déclarées ici, dans la
+ * classe racine, jamais dans `:root`. Le panneau étant un descendant de
+ * cette racine, il en hérite — rien ne fuit vers le projet hôte.
+ * Préfixe obligatoire : --det-
+ */
+
+.root {
+  /* Couleurs — ambiance « dossier d'enquête », thème sombre */
+  --det-bg: #12131a;
+  --det-surface: #1b1d27;
+  --det-surface-2: #242734;
+  --det-surface-3: #2e3242;
+  --det-border: #373b4d;
+  --det-text: #eceef5;
+  --det-muted: #a8aec4;
+  --det-accent: #f5a524;
+  --det-accent-strong: #ffc05c;
+  --det-accent-soft: rgba(245, 165, 36, 0.14);
+  --det-on-accent: #1a1405;
+
+  /* Couleurs de verdict */
+  --det-human: #3ecf8e;
+  --det-ia: #ff6b81;
+  --det-cheat: #f5a524;
+
+  /* Tons des puces d'indices */
+  --det-tone-neutral: #98a0bb;
+  --det-tone-warn: #f5a524;
+  --det-tone-alert: #ff6b81;
+
+  /* Typographie */
+  --det-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --det-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Rythme */
+  --det-radius: 14px;
+  --det-radius-sm: 9px;
+  --det-gap: 12px;
+  --det-pad: 18px;
+
+  /* Profondeur */
+  --det-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --det-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  /* Mouvement */
+  --det-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --det-speed: 320ms;
+
+  /* Empilement, surchargeable par la prop `zIndex` */
+  --det-z: 2147483000;
+}
+
+/* --- Bouton flottant ---------------------------------------------------- */
+
+.launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: var(--det-z);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 0;
+  padding: 13px 18px;
+
+  font-family: var(--det-font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--det-on-accent);
+
+  background: linear-gradient(145deg, var(--det-accent-strong), var(--det-accent));
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--det-shadow);
+  cursor: pointer;
+
+  transition:
+    transform var(--det-speed) var(--det-ease),
+    box-shadow var(--det-speed) var(--det-ease);
+}
+
+.launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+}
+
+.launcher:active {
+  transform: translateY(0);
+}
+
+.launcher:focus-visible {
+  outline: 3px solid var(--det-accent-strong);
+  outline-offset: 3px;
+}
+
+.launcherText {
+  white-space: nowrap;
+}
+
+/* Halo d'attention discret, purement décoratif. */
+.pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(245, 165, 36, 0.55);
+  animation: det-pulse 3.4s var(--det-ease) infinite;
+  pointer-events: none;
+}
+
+@keyframes det-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 165, 36, 0.5);
+  }
+  55% {
+    box-shadow: 0 0 0 16px rgba(245, 165, 36, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 165, 36, 0);
+  }
+}
+
+/* Le bouton s'efface pendant que le panneau est ouvert (mobile surtout). */
+.launcherHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+@media (max-width: 560px) {
+  .launcher {
+    right: 16px;
+    bottom: 16px;
+    padding: 13px 16px;
+  }
+
+  .launcherText {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher,
+  .pulse {
+    transition: none;
+    animation: none;
+  }
+
+  .launcher:hover {
+    transform: none;
+  }
+}
